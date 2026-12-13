@@ -42,7 +42,7 @@
 All state: one artifact database. Every agent reads config/settings first.
 ```
 
-## The 17 tasks
+## The 18 tasks
 
 One prompt per file in `tasks/`; `tasks/00-task-index.md` has each one's surface, schedule, model and what it writes.
 
@@ -53,11 +53,12 @@ One prompt per file in `tasks/`; `tasks/00-task-index.md` has each one's surface
 | Enrich | research (`research`) |
 | Draft | drafting (`drafting`) |
 | Apply | Prepare application (`application`) |
+| Interview | Prepare interview (`prep`) |
 | Outreach | find people and draft messages (`outreach`) |
 | Feedback | weekly evals (`evals`), usage sweep (`usage`), voice learning (`voice`), Monday reminder (`reminder`) |
 | Plumbing | the on-demand runner (`runner`) |
 
-Thirteen run on a schedule. Four have no schedule and start only from a button on the page: the LinkedIn and Built In imports, the runner, and Prepare application.
+Fourteen run on a schedule (Prepare interview's schedule is only a sweep for requests that didn't start; the button starts it directly). Four have no schedule and start only from a button on the page: the LinkedIn and Built In imports, the runner, and Prepare application.
 
 ## Collections
 
@@ -88,7 +89,7 @@ The eval and the voice review follow the same pattern: they propose, you approve
 
 ## Surfaces
 
-- **Cloud tasks:** ATS search, startup/remote, job emails, research, evals, usage, voice, reminder; drafting when the posting is cached and output is tracker assets.
+- **Cloud tasks:** ATS search, startup/remote, job emails, research, evals, usage, voice, reminder, Prepare interview; drafting when the posting is cached and output is tracker assets.
 - **Computer tasks (Claude in Chrome):** Wellfound, LinkedIn and Built In imports, Chrome check, nightly open check, drafting (full posting), outreach, Prepare application, the runner.
 - A task fired from the page by `fire_trigger` runs in the cloud; a task started by its own schedule or by `run_once_at` runs on the computer. The page therefore starts computer tasks by writing a `requests` doc and scheduling the runner, or by `run_once_at` for tasks with no schedule.
 
@@ -97,6 +98,10 @@ The eval and the voice review follow the same pattern: they propose, you approve
 The runner is a computer-bound task with no schedule of its own. When you press Start drafts, Draft selected, Find people, Look again, Draft messages, Pull now for Wellfound, or Prepare application, the page writes a request (`requests` collection: which task, which lead) and schedules the runner about a minute out. The runner reads the queued requests, looks up the target task's id in `config.tasks`, and carries out that task's prompt in your Chrome.
 
 Prepare application always goes through the runner, with the request text `lead: <id>`. Because you are at the keyboard waiting, the runner takes an application request before anything else in the queue. If `config.tasks.application` is null, the runner marks the request as an error and says why. If `config.application.enabled` is false, the task opens nothing, writes a run log saying it is turned off, and stops.
+
+## Prepare interview
+
+A cloud task, so the page starts it directly with `fire_trigger` and the text `prep: <id>`, the way research starts. The button shows only on Applied leads and opens a context box first; the page writes `prepStatus: queued` and `prepContext` on the lead. The task reads the lead's research, posting, sent drafts, pasted form answers and the context, researches the company and its products, picks stories from the fact base, and builds one `.docx` into the company folder (`drafting.output` decides Drive or tracker assets). It writes `prepStatus: done` and `prep {url, fileName, preparedAt, pages, context, note}`; the card links the file and shows the context it used. A second run writes a new numbered file. `config.prep` holds the sections, research scope, file name and rules; `config.prep.enabled` false turns the button off.
 
 ## Lessons the design carries
 1. A fetched copy of a posting can prove it closed, never open; only a real browser marks "verified".

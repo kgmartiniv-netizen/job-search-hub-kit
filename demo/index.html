@@ -726,6 +726,11 @@ button.fit:hover { filter: brightness(1.06); }
 .kit .kta { width: 100%; box-sizing: border-box; min-height: 72px; padding: 10px 12px; border: 1px solid var(--kit-div); border-radius: 8px; background: var(--kit-row); color: var(--kit-row-ink); font: inherit; font-size: 14px; resize: vertical; }
 .kit .kbtns { display: flex; align-items: center; gap: 12px; }
 
+/* Prepare interview: context box, file row */
+.kit.prep { gap: 8px; padding: 12px 14px 14px; }
+.kit.prep .kta { min-height: 64px; }
+.kit.prep .kctx { margin: 0; padding: 8px 12px; border-left: 3px solid var(--kit-div); font-size: 13px; line-height: 1.45; color: var(--kit-muted); white-space: pre-wrap; }
+
 /* Text links (sans, forest, underlined, outward arrow) */
 .tlink { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .tlink:hover { color: var(--ink); }
@@ -1483,14 +1488,16 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
     evals: { targets: { missedGoodRate: 0.1, falseTier1Rate: 0.15, myTierExact: 0.6, myTierWithinOne: 0.9, openPrecision: 0.95, fixedClosedCasesPassed: 1 }, schedule: "Mondays 1:07 pm" },
     voiceLearning: { enabled: true, minOccurrences: 3, schedule: "Mondays 12:29 pm" },
     usage: { defaultModel: "claude-opus-5-5", weights: { "claude-opus-5-5": 1, "claude-sonnet-5-5": 0.6, "claude-haiku-5-5": 0.2 }, modelHistory: [{ since: D(20), model: "claude-sonnet-5-5", tasks: ["ats", "sources", "email", "research", "wellfound", "linkedin", "outreach"] }, { since: D(20), model: "claude-haiku-5-5", tasks: ["reminder", "openCheck", "chromeCheck", "builtin"] }] },
-    tasks: { ats: "demo-ats", startupRemote: "demo-sources", email: "demo-email", wellfound: "demo-wellfound", linkedin: "demo-linkedin", builtin: "demo-builtin", chromeCheck: "demo-chrome", openCheck: "demo-open", research: "demo-research", drafting: "demo-drafting", outreach: "demo-outreach", evals: "demo-evals", usage: "demo-usage", voice: "demo-voice", reminder: "demo-reminder", runner: "demo-runner", application: "demo-application" },
+    tasks: { ats: "demo-ats", startupRemote: "demo-sources", email: "demo-email", wellfound: "demo-wellfound", linkedin: "demo-linkedin", builtin: "demo-builtin", chromeCheck: "demo-chrome", openCheck: "demo-open", research: "demo-research", drafting: "demo-drafting", outreach: "demo-outreach", evals: "demo-evals", usage: "demo-usage", voice: "demo-voice", reminder: "demo-reminder", runner: "demo-runner", application: "demo-application", prep: "demo-prep" },
     applicant: { fullName: "John Smith", email: "john.smith@example.com", phone: "503-555-0142", city: "Portland", state: "OR", country: "United States", postalCode: "97209", linkedinUrl: "https://www.linkedin.com/in/example", portfolioUrl: "https://example.com", githubUrl: "", workAuthorization: "Yes, authorized to work in the United States", needsSponsorship: false, noticePeriod: "2 weeks", salaryRule: "Only give a number when the posting states a range; then answer with the top of the range.", relocation: "No", remotePreference: "Remote or hybrid in Portland", howHeard: "Company careers page", pronouns: "", eeo: "leave blank" },
     application: { about: "Prepare application: on a Drafted lead (status interested, drafts done) the owner presses Prepare application; the runner starts the application task in the owner's Chrome while they watch. It fills profile fields, attaches the drafted resume and letter, drafts screening-question answers into the lead panel for the owner to paste one at a time, and stops. The owner ticks attestations and submits, then marks Applied and notes what they changed (lead.appEdits).", enabled: true, answerQuestions: "draft in panel", ownerPresent: "always: the task is started from the page and the owner stays at the keyboard; it hands over at every step that needs a person", neverClick: ["Submit", "Submit application", "Apply (when it is the final submit button; the Apply link that opens the form may be clicked once)", "Send", "Sign in", "Create account", "I agree", "I certify", "Sign", "Pay"], stopOn: ["sign-in or create-account wall", "CAPTCHA or human check", "payment or government-ID fields", "final review page"], allowedHosts: [], uploads: "Resume: the lead's draftResumeUrl (the drafted file: fetched through the Drive connector when drafting.output.mode is drive, or read from the tracker's assets when it is artifact-assets) attached with Chrome's file upload. Cover letter: draftLetterUrl to a file field; draftOriginal.letter text into a cover-letter text box. Never any other file.", rules: "Fill only fields covered by config.applicant or by plain facts in the fact base; never invent. Free-text screening answers are drafted into lead.application.questions, not typed. EEO per applicant.eeo (default leave blank). Attestations, consents and e-signatures are listed, never ticked. Next/Continue may be pressed; Submit never. Leave the tab open; 25-minute cap per lead." },
+    prep: { about: "Prepare interview: on an Applied lead the owner presses Prepare interview, optionally pasting context the agent can't see (an email from the hiring manager, who they are meeting, areas of focus). A cloud task reads the lead's research, description, drafts and that context, researches the company and its products with links, and writes one Word file into the company's folder. Nothing is sent and no job site is touched.", enabled: true, sections: ["The company in one page", "Products, with a question on each", "The role, from the posting", "Your stories, matched to the role", "Likely questions, with outlines", "Questions to ask", "What you already told them", "Logistics and pay", "Sources"], stories: "6 to 9", research: "Leadership (CEO, product and engineering leads), funding and stage, headcount, the last 12 months of news, the products and who buys them, two or three customer or case-study pages, Glassdoor themes; every figure dated and linked.", fileName: "Interview_Prep_<Company>_<Role>.docx", rules: "Every claim about the owner traces to the fact base or the sent drafts; never invent. Keep what the sent letter and resume said consistent with the stories. Pay answers follow applicant.salaryRule. Mark anything unverified. One file; a second run makes a new numbered file, never overwrites." },
     tracker: { url: location.href.split("?")[0], name: "Job Search Hub (demo)" },
-    kit: { version: "0.2.0-demo", installedAt: D(20) },
-    notifications: { application: "always: ready to submit, or what blocked it", atsSearch: "only when there's a new Tier 1 lead or something broke", chromeCheck: "only if a Tier 1 lead closed, a Tier 1 deadline is within 7 days, a Tier 1 lead was posted in the last 3 days, or Chrome blocked the check", drafting: "when drafts are ready or something blocked them; quiet if nothing was queued", linkedin: "always, with counts", wellfound: "only for a new Tier 1 lead or if the import couldn't run" },
-    version: 22, updatedAt: ISO(0, 10, 5),
+    kit: { version: "0.3.0-demo", installedAt: D(20) },
+    notifications: { prep: "when the prep file is ready, or what blocked it", application: "always: ready to submit, or what blocked it", atsSearch: "only when there's a new Tier 1 lead or something broke", chromeCheck: "only if a Tier 1 lead closed, a Tier 1 deadline is within 7 days, a Tier 1 lead was posted in the last 3 days, or Chrome blocked the check", drafting: "when drafts are ready or something blocked them; quiet if nothing was queued", linkedin: "always, with counts", wellfound: "only for a new Tier 1 lead or if the import couldn't run" },
+    version: 23, updatedAt: ISO(0, 11, 20),
     changelog: [
+      { version: 23, at: ISO(0, 11, 20), changes: ["Prepare interview: prep rules added; the page shows Prepare interview on Applied leads and writes one Word file per run into the company folder", "notifications.prep added"] },
       { version: 22, at: ISO(0, 10, 5), changes: ["Prepare application: applicant profile and application rules added; the page shows Prepare application on Drafted leads and asks what changed on Applied", "Guardrail exception recorded for the application task; notifications.application added"] },
       { version: 21, at: ISO(1, 12, 0), changes: ["Drafting: resume header rule added to factsNewerThanDriveCopies"] },
       { version: 20, at: ISO(6, 12, 33), changes: ["About you: LinkedIn profile URL updated"] },
@@ -1603,6 +1610,8 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
     "hm-tidewater-senior-pm-grid": { status: "applied", statusChanged: ISO(3, 16, 5), appliedAt: D(3), tierAtDecision: 1, tierAtDecisionStatus: "interested", verified: true, lastChecked: D(1), checkedVia: "chrome", researchStatus: "done", researchedAt: D(8), researchNote: "Pay $160–185k (posting); Series B $40M; Glassdoor 4.0; tier unchanged", draftStatus: "done", draftedAt: D(7), draftFolderUrl: "#demo-drive", draftResumeUrl: "#demo-drive", draftLetterUrl: "#demo-drive", draftBriefUrl: "#demo-drive", draftNote: "No open questions", draftParts: ["resume", "letter"], draftOriginal: { savedAt: ISO(7, 11, 0), configVersion: 22 },
       appStatus: "prepared", appRequestedAt: ISO(3, 15, 40), application: { preparedAt: ISO(3, 15, 46), ats: "Greenhouse", applyUrl: "#demo-drive", tabNote: "left open in Chrome", filled: ["First name", "Last name", "Email", "Phone", "Location", "LinkedIn", "Website", "Work authorization", "Sponsorship"], uploaded: ["Resume", "Cover letter"], questions: [{ q: "Why Tidewater?", answer: "Tidewater sells grid analytics to the same utility customers I shipped battery-controls software to at Volta Grid, and the role owns the fleet dashboard those customers use daily.", source: "fact base + posting", confidence: "high" }], skipped: [{ field: "Desired salary", why: "left blank per your rule: ranges only when the posting states one" }], blockers: ["EEO questions: left for you", "I certify… checkbox: left for you"] },
       appEdits: { at: ISO(3, 16, 4), note: "Shortened the Why Tidewater answer to two sentences.", skipped: false },
+      prepStatus: "done", prepRequestedAt: ISO(1, 9, 2), prepContext: "Recruiter screen Thursday with Maya Lindqvist, then a 45-minute call with the Head of Product. She said they want to hear about shipping to utility customers and how I prioritize a dashboard roadmap.",
+      prep: { url: "#demo-drive", fileName: "Interview_Prep_Tidewater_Senior_PM_Grid_Analytics.docx", preparedAt: ISO(1, 9, 19), pages: 9, context: "Recruiter screen Thursday with Maya Lindqvist, then a 45-minute call with the Head of Product. She said they want to hear about shipping to utility customers and how I prioritize a dashboard roadmap.", note: "Nine pages: Tidewater in one page (Series B, 140 people, two product lines), the role, seven stories matched to it, twelve likely questions, questions to ask, and what the letter already said." },
       lastEmail: { date: D(3), kind: "confirmation", subject: "Application received: Senior Product Manager, Grid Analytics", from: "no-reply@greenhouse.io" } },
     "email-brightpath-senior-pm": { status: "applied", statusChanged: ISO(1, 12, 30), appliedAt: D(1), tierAtDecision: 1, tierAtDecisionStatus: "interested", verified: true, lastChecked: D(0), checkedVia: "chrome", researchStatus: "done", researchedAt: D(4), researchNote: "Market pay $165–195k (estimate); Series B $40M; Glassdoor 4.0; tier unchanged", draftStatus: "done", draftedAt: D(2), draftFolderUrl: "#demo-drive", draftResumeUrl: "#demo-drive", draftLetterUrl: "#demo-drive", draftBriefUrl: "#demo-drive", draftNote: "No open questions", draftParts: ["resume", "letter"], draftOriginal: { savedAt: ISO(2, 11, 0), configVersion: 22 } },
     "wf-3309912": { status: "applied", statusChanged: ISO(8, 10, 0), appliedAt: D(8), tierAtDecision: 2, tierAtDecisionStatus: "interested", verified: true, lastChecked: D(2), checkedVia: "chrome", researchStatus: "done", researchedAt: D(10), researchNote: "Pay $180–220k (Wellfound); Series B $40M; Glassdoor 4.0; tier unchanged", draftStatus: "done", draftedAt: D(9), draftFolderUrl: "#demo-drive", draftResumeUrl: "#demo-drive", draftLetterUrl: "#demo-drive", draftNote: "No open questions", draftParts: ["resume", "letter"], draftOriginal: { savedAt: ISO(9, 11, 0), configVersion: 22 } },
@@ -1626,6 +1635,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
   run("draft-" + D(6) + "-1", { task: "drafting", leadId: "lever-parcelwise-9b1c", company: "Parcelwise", title: "Staff Product Manager, Routing", parts: ["resume", "letter"], batch: 1, startedAt: ISO(6, 16, 0), finishedAt: ISO(6, 16, 17), result: "done", jdSource: "chrome", factSources: "project", checkerRounds: 1, untraceableFound: 1, untraceableShipped: 0, checks: { resumePages: 1, letterPages: 1, resumeYMax: 721, letterWords: 496, dateOk: true, namesOk: true, bannedFound: 0 }, openQuestions: 0, snapshotSaved: true, configVersion: 22 });
   run("outreach-" + D(1) + "-1", { task: "outreach", mode: "find", leadId: "gh-gridline-5120044", company: "Gridline Energy", startedAt: ISO(1, 10, 20), finishedAt: ISO(1, 10, 26), result: "ok", linkedinPagesOpened: 3, found: { hiring: 1, first: 0, coworker: 0, alumni: 1, recruiting: 0, product: 1 }, bySource: { jobPage: 2, peopleSearch: 1, web: 0 }, configVersion: 22 });
   run("outreach-" + D(1) + "-2", { task: "outreach", mode: "write", leadId: "gh-gridline-5120044", company: "Gridline Energy", startedAt: ISO(1, 11, 30), finishedAt: ISO(1, 11, 34), result: "ok", drafted: 1, limitMisses: 0, configVersion: 22 });
+  run("prep-" + D(1) + "-1", { task: "prep", leadId: "hm-tidewater-senior-pm-grid", company: "Tidewater Analytics", title: "Senior Product Manager, Grid Analytics", startedAt: ISO(1, 9, 3), finishedAt: ISO(1, 9, 19), result: "done", pages: 9, stories: 7, questions: 12, sources: 14, contextGiven: true, configVersion: 23 });
   run("eval-" + monday(4), { task: "evals", startedAt: ISO(4, 13, 7), finishedAt: ISO(4, 13, 14), result: "ok", configVersion: 7, misses: ["missedGoodRate"] });
   run("eval-" + monday(11), { task: "evals", startedAt: ISO(11, 13, 7), finishedAt: ISO(11, 13, 15), result: "ok", configVersion: 6, misses: ["missedGoodRate", "myTierExact"] });
   run("voice-" + monday(4), { task: "voice", mode: "review", startedAt: ISO(4, 12, 29), finishedAt: ISO(4, 12, 41), result: "ok", pairs: { resume: 2, letter: 2, outreach: 1 }, proposals: 2, watching: 3, configVersion: 22 });
@@ -1784,6 +1794,18 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
       await addRun(runId("application-") + "-1", { task: "application", leadId, company: l.company, title: l.title, ats, startedAt: ISO(0), finishedAt: new Date().toISOString(), result: "prepared", filled: app.filled.length, uploaded: app.uploaded.length, questions: app.questions.length, skipped: app.skipped.length, blockers: app.blockers.length, submitted: false, configVersion: 22 });
       say(`Form ready for ${l.company}. The card shows what was filled and the answers to paste.`, "In the live system, the form stays open in your Chrome with Submit untouched. You review every field, tick the attestations and submit, then mark the lead Applied here.");
     },
+    async prep(leadId) {
+      const l = store.leads.get(leadId); if (!l) return;
+      await wait(1200); await setLead(leadId, { prepStatus: "preparing", prepStartedAt: new Date().toISOString() });
+      say(`Preparing the ${l.company} interview…`, "In the live system, a cloud task reads this lead's research, the posting, your sent drafts and the context you pasted, then looks up the company's leadership, funding, news and products, and writes one Word file into the company's folder in your Drive.");
+      await wait(6000);
+      const ctx = String(l.prepContext || "").trim();
+      const prep = { url: "#demo-drive", fileName: `Interview_Prep_${String(l.company).replace(/[^A-Za-z0-9]+/g, "_")}_${String(l.title).replace(/[^A-Za-z0-9]+/g, "_").slice(0, 40)}.docx`, preparedAt: new Date().toISOString(), pages: 8, context: ctx,
+        note: `Eight pages: ${l.company} in one page, the products with a question on each, the role from the posting, six stories matched to it, ten likely questions, questions to ask, and what the letter already said.${ctx ? " Your context shaped the likely questions." : ""} (Synthetic; the real file cites every figure.)` };
+      await setLead(leadId, { prepStatus: "done", prep });
+      await addRun(runId("prep-") + "-1", { task: "prep", leadId, company: l.company, title: l.title, startedAt: ISO(0), finishedAt: new Date().toISOString(), result: "done", pages: 8, stories: 6, questions: 10, sources: 12, contextGiven: !!ctx, configVersion: 23 });
+      say(`Interview prep ready for ${l.company}.`, "In the live system, the card links the Word file in the company folder; a second run writes a new numbered file.");
+    },
     async voiceApply(reviewId) {
       const v = store.voice.get(reviewId); if (!v) return;
       say("Applying the approved voice changes…", "In the live system, the proposals you approve edit your word ledger, style fingerprint, fact base or drafting rules, with a changelog entry. Ones that need a skill edit are marked “Needs a chat”.");
@@ -1800,6 +1822,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
       else if (t === "demo-email") SIM.importSource("email");
       else if (t === "demo-linkedin" || t === "demo-builtin") SIM.importSource(t.replace("demo-", ""));
       else if (t === "demo-voice") SIM.voiceApply(text.replace(/^apply:\s*/, ""));
+      else if (t === "demo-prep") SIM.prep(text.replace(/^prep:\s*/, "").trim());
       else if (t === "demo-runner") {
         const reqs = [...store.requests.entries()].filter(([, r]) => r.status === "queued").sort((a, b) => String(a[1].createdAt).localeCompare(String(b[1].createdAt)));
         for (const [rid, r] of reqs) {
@@ -1854,9 +1877,9 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
   function tour() {
     const m = document.createElement("div"); m.className = "demo-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
     m.innerHTML = `<div><span class="eyebrow">Job Search Hub · demo</span><h2>The real page, on made-up data</h2>
-      <p>In the live system seventeen scheduled agents read and write the database behind this page. Here an in-memory copy stands in, and each agent button plays a short scripted run. Nothing leaves this page.</p>
+      <p>In the live system eighteen scheduled agents read and write the database behind this page. Here an in-memory copy stands in, and each agent button plays a short scripted run. Nothing leaves this page.</p>
       <ul><li>Set a lead to <b>Interested</b> and watch Research fill in.</li>
-      <li>On a Drafted lead, try <b>Prepare application</b> or <b>Find people</b>.</li>
+      <li>On a Drafted lead, try <b>Prepare application</b> or <b>Find people</b>; on an Applied lead, <b>Prepare interview</b>.</li>
       <li><b>Scorecard</b> (menu) has the evals, usage and run history.</li></ul>
       <p>Runs take seconds here and minutes for real. Drive and LinkedIn links go nowhere; the Scorecard numbers are synthetic.</p>
       <button type="button">Got it</button></div>`;
@@ -1872,6 +1895,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
 })();
 
 </script>
+
 <script>
 (() => {
   // Runtime accessor: the demo runtime (demo.js) can stand in for the claude.ai artifact runtime.
@@ -1938,7 +1962,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
   // schedule (Wellfound, outreach, drafting) are queued in "requests" for the on-demand runner, which is scheduled the same way.
   // Task ids live in config/settings (config.tasks.<key>, falling back to the older <section>.taskId fields), never in this file,
   // so the same page serves any install. A missing id throws { code: "no_task" }, which every caller treats as "queued, runs at the next sweep".
-  const TASK_FALLBACK = { drafting: ["drafting"], research: ["research"], application: ["application"], outreach: ["outreach"], evals: ["evals"], ats: ["sources", "ats"], startupRemote: ["sources", "startupRemote"], email: ["sources", "email"], wellfound: ["sources", "wellfound"], linkedin: ["sources", "linkedin"], builtin: ["sources", "builtin"], chromeCheck: ["sources", "chromeCheck"] };
+  const TASK_FALLBACK = { drafting: ["drafting"], research: ["research"], application: ["application"], prep: ["prep"], outreach: ["outreach"], evals: ["evals"], ats: ["sources", "ats"], startupRemote: ["sources", "startupRemote"], email: ["sources", "email"], wellfound: ["sources", "wellfound"], linkedin: ["sources", "linkedin"], builtin: ["sources", "builtin"], chromeCheck: ["sources", "chromeCheck"] };
   function taskId(key) {
     const t = ((cfg || {}).tasks || {})[key];
     if (t && typeof t === "string") return t;
@@ -1995,6 +2019,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
     try { await db.collection("leads").doc(id).update({ myTier: v, myTierAt: new Date().toISOString() }); note(""); }
     catch (err) { l.myTier = prev; render(); note("Couldn't save your tier. Try again in a moment.", true); }
   }
+  document.addEventListener("input", (e) => { const t = e.target.closest && e.target.closest("[data-prepctx]"); if (t) prepText[t.dataset.prepctx] = t.value; });
   document.addEventListener("click", (e) => { if (tierMenu && !e.composedPath().some((n) => n.classList && n.classList.contains("tierw"))) { tierMenu = null; render(); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tierMenu) { const id = tierMenu; tierMenu = null; render(); const b = document.querySelector(`[data-tierbtn="${CSS.escape(id)}"]`); if (b) b.focus(); } });
 
@@ -2136,6 +2161,66 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
     if (c) { const el = document.getElementById(c.dataset.appcopy); const t = el ? el.textContent : ""; try { await navigator.clipboard.writeText(t); note("Copied. Paste it into the form."); } catch (err) { note("Couldn't copy. Select the text and copy it yourself.", true); } return true; }
     const sv = e.target.closest("[data-appedit-save]"); if (sv) { await saveAppEdit(sv.dataset.appeditSave, false); return true; }
     const sk = e.target.closest("[data-appedit-skip]"); if (sk) { await saveAppEdit(sk.dataset.appeditSkip, true); return true; }
+    return false;
+  }
+
+  // ---------- Prepare interview (Applied leads only). A cloud task reads the lead's research, description, drafts and any
+  // context you paste (an email from the hiring manager, who you're meeting, areas of focus), researches the company and its
+  // products, and writes one interview prep file into the company's folder. Nothing is sent; nothing touches a job site. ----------
+  let prepOpen = null; const prepText = {};
+  const prepOn = () => !(cfg && cfg.prep && cfg.prep.enabled === false);
+  function prepSlot(l, st) {
+    if (st !== "applied" || !prepOn()) return "";
+    const p = l.prep || {}, s = l.prepStatus, id = esc(l.id);
+    if (s === "queued" || s === "preparing") {
+      return `<section class="kit run" aria-label="${s === "queued" ? "Interview prep queued" : "Preparing interview prep"}"><div class="khd">${IC.run}<span class="kl">${s === "queued" ? "Prep queued" : "Preparing interview prep"}</span><span class="kd">10–20 min</span></div>
+        <p class="kn">${s === "queued" ? "Starts right away, or at the next sweep." : "Reading the research and the posting, looking up the company and its products, and writing the prep file. You'll get a notification."}</p></section>`;
+    }
+    if (prepOpen === l.id && canWrite) {
+      const v = prepText[l.id] ?? (p.context || "");
+      return `<section class="kit prep" aria-label="Prepare interview"><div class="khd">${IC.file}<span class="kl">Interview prep</span><span class="kd">Word file in the company folder</span></div>
+        <p class="kn">Anything the agent can't see: an email from the recruiter or hiring manager, who you're meeting, the format, areas they said they'd focus on. Optional.</p>
+        <textarea class="kta" data-prepctx="${id}" rows="4" placeholder="e.g. Panel on Thursday with the VP Product and two PMs; they want to go deep on roadmap prioritization and a case study">${esc(v)}</textarea>
+        <div class="kbtns"><button type="button" class="klight" data-prepgo="${id}">${p.url ? "Prepare again" : "Prepare interview"}</button><button type="button" class="kre" data-prepcancel="${id}">Cancel</button></div></section>`;
+    }
+    if (s === "error") {
+      return `<section class="kit fail" aria-label="Interview prep failed"><div class="khd">${IC.warn}<span class="kl warn">Couldn't prepare</span></div>
+        ${p.note ? `<p class="kn">${esc(p.note)}</p>` : ""}
+        ${canWrite ? `<button type="button" class="klight" data-prepopen="${id}">Try again</button>` : ""}</section>`;
+    }
+    if (s === "done" && p.url) {
+      const meta = [p.preparedAt ? fmtDate(String(p.preparedAt).slice(0, 10)) : "", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · ");
+      return `<section class="kit prep" aria-label="Interview prep ready"><div class="khd">${IC.ok}<span class="kl">Interview prep ready</span>${meta ? `<span class="kd">${esc(meta)}</span>` : ""}</div>
+        <a class="krow hot" href="${esc(p.url)}" target="_blank" rel="noopener">${IC.file}<span>${esc(p.fileName || "Interview prep")}</span>${IC.out}</a>
+        ${p.note ? `<p class="kn">${esc(p.note)}</p>` : ""}
+        ${p.context ? `<p class="kctx">${esc(p.context)}</p>` : ""}
+        ${canWrite ? `<button type="button" class="kre" data-prepopen="${id}">Prepare again</button>` : ""}</section>`;
+    }
+    if (canWrite) {
+      return `<section class="kit prep" aria-label="Prepare interview"><div class="khd">${IC.file}<span class="kl">Interview</span><span class="kd">Word file in the company folder</span></div>
+        <p class="kn">Company and product research with links, the role from the posting, your stories matched to it, likely questions, questions to ask, and what you already told them.</p>
+        <button type="button" class="klight" data-prepopen="${id}">Prepare interview</button></section>`;
+    }
+    return "";
+  }
+  async function startPrep(id) {
+    const l = leads.find((x) => x.id === id); if (!l || !db) return;
+    const ctx = String(prepText[id] ?? ((l.prep || {}).context || "")).trim();
+    const upd = { prepStatus: "queued", prepRequestedAt: new Date().toISOString(), prepContext: ctx };
+    try { await db.collection("leads").doc(id).update(upd); } catch (err) { note("Couldn't queue the interview prep. Try again in a moment.", true); return; }
+    Object.assign(l, upd); prepOpen = null; delete prepText[id]; render();
+    const mcp = await __rt().use("mcp");
+    if (!mcp) { note(`Interview prep queued for ${l.company}. It runs at the next sweep.`); return; }
+    try { await startTask(mcp, "prep", "prep: " + id); note(`Preparing the ${l.company} interview: company and product research, the role, your stories and likely questions. You'll get a notification.`); }
+    catch (err) {
+      const c = err && err.code;
+      note(c === "no_task" ? `Interview prep queued for ${l.company}; no scheduled task is set for it in Search setup, so it runs at the next sweep.` : `Interview prep queued for ${l.company}; it couldn't start right away.`, c !== "no_task");
+    }
+  }
+  async function prepClick(e) {
+    const o = e.target.closest("[data-prepopen]"); if (o) { prepOpen = o.dataset.prepopen; render(); const t = document.querySelector(`[data-prepctx="${CSS.escape(prepOpen)}"]`); if (t) t.focus(); return true; }
+    const c = e.target.closest("[data-prepcancel]"); if (c) { prepOpen = null; delete prepText[c.dataset.prepcancel]; render(); return true; }
+    const g = e.target.closest("[data-prepgo]"); if (g) { await startPrep(g.dataset.prepgo); return true; }
     return false;
   }
 
@@ -2879,6 +2964,14 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
       SX("application.allowedHosts", "application.allowedHosts", "Allowed form hosts", "lines", "blank = any company ATS; LinkedIn and Built In are never used"), SX("application.answerQuestions", "application.answerQuestions", "Screening questions", "text", "draft in panel | draft and type | skip"),
       SX("application.uploads", "application.uploads", "Files to upload", "textarea"), SX("application.rules", "application.rules", "Rules", "textarea"),
     ] },
+    { id: "su-prep", nav: "Interview", eyebrow: "Prepare interview: one prep file per Applied lead, in the company folder", h: "Interview prep", fields: [
+      SX("prep.enabled", "prep.enabled", "Show Prepare interview on Applied leads", "bool"),
+      SX("prep.sections", "prep.sections", "Sections, in order", "lines", "the file's sections; remove any you don't want"),
+      SX("prep.stories", "prep.stories", "Stories", "text", "how many fact-base stories to match to the role, e.g. 6 to 9"),
+      SX("prep.research", "prep.research", "Company and product research", "textarea", "what to look up and cite"),
+      SX("prep.fileName", "prep.fileName", "File name", "text", "<Company> and <Role> are filled in"),
+      SX("prep.rules", "prep.rules", "Rules", "textarea"),
+    ] },
     { id: "su-outreach", nav: "Outreach", eyebrow: "Find people, then draft messages", h: "Outreach", fields: [
       SX("outreach.sweeps", "outreach.sweeps", "Sweep times (shown in page copy)", "text", "e.g. 12:37 and 5:37 pm weekdays"), SX("outreach.school", "outreach.school", "Your school (alumni)", "text"), SX("outreach.formerEmployers", "outreach.formerEmployers", "Former employers", "lines", "one per line; spellings as LinkedIn shows them"),
       SX("outreach.availableOn", "outreach.availableOn", "Available on statuses", "lines"), SX("outreach.promptWhenApplied", "outreach.promptWhenApplied", "Open the People panel when a lead is marked Applied", "bool"), SX("outreach.followUpDays", "outreach.followUpDays", "Follow-up flag after (days)", "number"),
@@ -2894,7 +2987,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
       SX("outreach.webSearch.how", "outreach.webSearch.how", "Web search: how", "textarea"), SX("outreach.webSearch.store", "outreach.webSearch.store", "Web search: what is stored", "textarea"), SX("outreach.webSearch.roles.product", "outreach.webSearch.roles.product", "Web search: product roles", "text"), SX("outreach.webSearch.roles.recruiting", "outreach.webSearch.roles.recruiting", "Web search: recruiting roles", "text"),
     ] },
     { id: "su-notify", nav: "Notifications", eyebrow: "When a run pushes a notification", h: "Notifications", fields: [
-      SX("notifications.atsSearch", "notifications.atsSearch", "ATS search", "text"), SX("notifications.chromeCheck", "notifications.chromeCheck", "Chrome check", "text"), SX("notifications.drafting", "notifications.drafting", "Drafting", "text"), SX("notifications.linkedin", "notifications.linkedin", "LinkedIn import", "text"), SX("notifications.wellfound", "notifications.wellfound", "Wellfound import", "text"),
+      SX("notifications.atsSearch", "notifications.atsSearch", "ATS search", "text"), SX("notifications.chromeCheck", "notifications.chromeCheck", "Chrome check", "text"), SX("notifications.drafting", "notifications.drafting", "Drafting", "text"), SX("notifications.linkedin", "notifications.linkedin", "LinkedIn import", "text"), SX("notifications.wellfound", "notifications.wellfound", "Wellfound import", "text"), SX("notifications.application", "notifications.application", "Prepare application", "text"), SX("notifications.prep", "notifications.prep", "Interview prep", "text"),
     ] },
     { id: "su-srcdetail", nav: "Source details", eyebrow: "Schedules, caps and site rules per source", h: "Source details", fields: [
       SX("sources.ats.schedule", "sources.ats.schedule", "ATS search: schedule", "text"), SX("sources.ats.maxWebFetchPerRun", "sources.ats.maxWebFetchPerRun", "ATS search: page fetches per run", "number"), SX("sources.ats.maxNewQueriesPerRun", "sources.ats.maxNewQueriesPerRun", "ATS search: new queries per run", "number"), SX("sources.ats.protectedQueries", "sources.ats.protectedQueries", "ATS search: protected query ids", "lines"), SX("sources.ats.blockedResultPatterns", "sources.ats.blockedResultPatterns", "ATS search: blocked result patterns", "lines"),
@@ -2925,7 +3018,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
     ] },
     { id: "su-tasks", nav: "Tasks & tracker", eyebrow: "Which scheduled task each button starts", h: "Tasks and tracker", fields: [
       SX("tracker.url", "tracker.url", "Tracker URL", "text", "the agents read it from here"), SX("tracker.name", "tracker.name", "Tracker name", "text"),
-      ...["ats", "startupRemote", "email", "wellfound", "linkedin", "builtin", "chromeCheck", "openCheck", "research", "drafting", "application", "outreach", "evals", "usage", "voice", "reminder", "runner"].map((k) => SX("tasks." + k, "tasks." + k, "Task id: " + ({ ats: "ATS search", application: "prepare application", startupRemote: "startup + remote sources", email: "job emails", wellfound: "Wellfound import", linkedin: "LinkedIn import", builtin: "Built In import", chromeCheck: "Chrome check", openCheck: "nightly open check", research: "research", drafting: "drafting", outreach: "find people / outreach", evals: "weekly evals", usage: "usage sweep", voice: "voice learning", reminder: "Monday reminder", runner: "on-demand runner" })[k], "text", "trig_… or blank")),
+      ...["ats", "startupRemote", "email", "wellfound", "linkedin", "builtin", "chromeCheck", "openCheck", "research", "drafting", "application", "prep", "outreach", "evals", "usage", "voice", "reminder", "runner"].map((k) => SX("tasks." + k, "tasks." + k, "Task id: " + ({ ats: "ATS search", application: "prepare application", prep: "interview prep", startupRemote: "startup + remote sources", email: "job emails", wellfound: "Wellfound import", linkedin: "LinkedIn import", builtin: "Built In import", chromeCheck: "Chrome check", openCheck: "nightly open check", research: "research", drafting: "drafting", outreach: "find people / outreach", evals: "weekly evals", usage: "usage sweep", voice: "voice learning", reminder: "Monday reminder", runner: "on-demand runner" })[k], "text", "trig_… or blank")),
       SX("kit.version", "kit.version", "Kit version", "text"),
     ] },
   ];
@@ -3320,8 +3413,8 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
     return `<div class="card ${cls}"><span class="k">${esc(k)}</span><span class="v">${isCount ? esc(v ?? "–") : pct(v)}</span><span class="t">${n != null ? "n = " + n : ""}${n != null && tgt ? " · " : ""}${tgt}</span>${desc ? `<span class="d">${desc}</span>` : ""}</div>`;
   }
   const leadLine = (l, extra) => `<li><a class="tt title" style="font-size:14px" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a><span class="mm">${esc(l.company)} · T${tierOf(l)}${extra ? " · " + extra : ""}</span></li>`;
-  const TASKS = { ats: "ATS search", sources: "Startup + remote", email: "Job emails", chromeCheck: "Chrome check", openCheck: "Nightly open check", wellfound: "Wellfound", linkedin: "LinkedIn import", builtin: "Built In import", research: "Research", drafting: "Drafts", voice: "Voice learning", outreach: "Find people / outreach", evals: "Evals", manual: "Added by hand" };
-  function runTask(r) { if (r.task) return r.task; const p = r.id.split("-")[0]; return { chrome: "chromeCheck", draft: "drafting", eval: "evals", wellfound: "wellfound", linkedin: "linkedin", builtin: "builtin", open: "openCheck", research: "research", outreach: "outreach", sources: "sources", email: "email", manual: "manual", voice: "voice" }[p] || "ats"; }
+  const TASKS = { ats: "ATS search", sources: "Startup + remote", email: "Job emails", chromeCheck: "Chrome check", openCheck: "Nightly open check", wellfound: "Wellfound", linkedin: "LinkedIn import", builtin: "Built In import", research: "Research", drafting: "Drafts", voice: "Voice learning", outreach: "Find people / outreach", evals: "Evals", application: "Prepare application", prep: "Interview prep", manual: "Added by hand" };
+  function runTask(r) { if (r.task) return r.task; const p = r.id.split("-")[0]; return { chrome: "chromeCheck", draft: "drafting", eval: "evals", wellfound: "wellfound", linkedin: "linkedin", builtin: "builtin", open: "openCheck", research: "research", outreach: "outreach", sources: "sources", email: "email", manual: "manual", voice: "voice", app: "application", prep: "prep" }[p] || "ats"; }
   // Usage by workflow stage. Agents can't see their own token use, so active minutes per run (finishedAt − startedAt) is the proxy.
   const USAGE_STAGES = [
     ["Find jobs", ["ats", "sources", "email", "wellfound", "linkedin", "builtin"], "new leads|new lead", (r) => Number(r.newLeads) || 0],
@@ -3330,6 +3423,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
     ["Drafts", ["drafting"], "drafts|draft", (r) => (r.result === "done" || r.result === "ok" ? 1 : 0)],
     ["Find people / outreach", ["outreach"], "requests|request", () => 1],
     ["Prepare application", ["application"], "applications|application", () => 1],
+    ["Interview prep", ["prep"], "preps|prep", () => 1],
     ["Evals", ["evals"], "evals|eval", () => 1],
     ["Voice learning", ["voice"], "drafts compared|draft compared", (r) => { const p = r.pairs || {}; return (p.resume || 0) + (p.letter || 0) + (p.outreach || 0); }],
   ];
@@ -3848,6 +3942,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
     if (d === "questions") return { t: "needs answers", warn: true };
     if (l.appStatus === "queued" || l.appStatus === "preparing") return { t: "preparing application", run: true };
     if (l.appStatus === "blocked") return { t: "application needs you", warn: true };
+    if (l.prepStatus === "queued" || l.prepStatus === "preparing") return { t: "preparing interview prep", run: true };
     if (l.appStatus === "prepared" && (l.status || "new") === "interested") return { t: "ready to submit" };
     if (d === "done") return { t: "drafts ready" };
     if (d === "error") return { t: "draft failed", warn: true };
@@ -3906,7 +4001,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
     const opts = STATUSES.filter(([k]) => k !== "all").map(([k, label]) => `<option value="${k}"${k === st ? " selected" : ""}>${label}</option>`).join("");
     const red = (((l.research || {}).flags || {}).red || []).length, resRun = ["queued", "researching"].includes(l.researchStatus), np = peopleOf(l).length;
     const t = today();
-    const kitHtml = draftSlot(l, st), appHtml = appSlot(l, st), askHtml = askOpen === l.id ? askPanel(l) : "", passHtml = passOpen === l.id ? passPanel(l) : "";
+    const kitHtml = draftSlot(l, st), appHtml = appSlot(l, st), prepHtml = prepSlot(l, st), askHtml = askOpen === l.id ? askPanel(l) : "", passHtml = passOpen === l.id ? passPanel(l) : "";
     const notResearched = !l.research && !resRun && l.researchStatus !== "error";
     panel.innerHTML = `<div class="phead">
         <button type="button" class="ib pback" data-pback="1" aria-label="Back to the list">← Leads</button>
@@ -3940,6 +4035,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
             ${quickPair(l, st)}
             ${kitHtml}
             ${appHtml}
+            ${prepHtml}
             ${askHtml}
             ${passButton(l, st) ? `<div class="pleft passbtn">${passButton(l, st)}</div>` : ""}
             ${st === "passed" && passSum(l) ? `<div class="rsum"><span class="rs">${esc(passSum(l))}</span></div>` : ""}
@@ -4089,6 +4185,7 @@ body.lead-full .phead .pnav, body.lead-full .phead .pfull, body.lead-full .phead
     if (await researchClick(e)) return;
     if (await outreachClick(e)) return;
     if (await appClick(e)) return;
+    if (await prepClick(e)) return;
     const d = e.target.closest("[data-draft]"); if (d) { askOpen = d.dataset.draft; render(); const ta = document.querySelector(`.ask textarea`); if (ta) ta.focus(); return; }
     const g = e.target.closest("[data-askgo]"); if (g && !askBusy) { startDrafts(g.dataset.askgo); return; }
     const n = e.target.closest("[data-askno]"); if (n) { askOpen = null; render(); }

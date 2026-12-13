@@ -44,7 +44,8 @@ Interview order, one topic per message group. The field each answer goes to is i
 
 7. **Drafts.** Where drafts should go (`drafting.output.mode`): `drive` for Word files in a Google Drive folder (needs Drive connected), or `artifact-assets` for files attached to the tracker. For Drive, ask for the folder's link or id and its name (`drafting.output.driveParentFolderId`, `driveParentFolderName`); otherwise both are `""`. How they want files named: offer the template's pattern with their first and last name filled in (`drafting.output.resumeName`, `letterName`). Set `drafting.factBase.projectName` to the name of this project; you can read it or ask. Set `drafting.voiceSkills` to `[]` for now.
 
-8. **Notifications.** Read out the template's six defaults in one line each and take changes: `notifications.atsSearch`, `chromeCheck`, `drafting`, `linkedin`, `wellfound`, `application`.
+8. **Interview prep.** Explain Prepare interview in two sentences: on a lead they have applied to, one button writes an interview prep file (the company and its products with links, the role, their own stories matched to it, likely questions, questions to ask, what they already told the company) into the company's folder, and they can paste context first (an email from the hiring manager, who they are meeting). It runs in the cloud, so it needs no computer. Ask whether they want it; Phase 4 turns `prep.enabled` on when the task is created. Keep `prep.sections`, `prep.research` and `prep.rules` from the template unless they add to them.
+9. **Notifications.** Read out the template's seven defaults in one line each and take changes: `notifications.atsSearch`, `chromeCheck`, `drafting`, `linkedin`, `wellfound`, `application`, `prep`.
 
 Then write `config/settings.json`: valid JSON, the template's shape, `kit.installedAt` today, `tracker.url` left as its placeholder, `version` 1, `updatedAt` now, one changelog entry "Initial setup", every key in `tasks` null. Show a short table of what you filled so they can correct it.
 
@@ -76,7 +77,7 @@ Save to `docs`: `key-stories` {name "Key stories (fact base)", kind "fact", text
 
 Explain in three lines what a scheduled task is here and that every run reads `config/settings` first. Then, for each task file the person chose in Phase 0, build the prompt: the file's body after the front matter, `{{COMMON}}` replaced with the full text of `tasks/_common.md`, `{{TRACKER_URL}}` with `tracker.url`. Create the task with the schedule from `settings.json` (their time zone; for usage and reminder, the default in `tasks/00-task-index.md`) and the model from the front matter, push notifications on. After each one, write its id to `config/settings` `tasks.<key>` (update with ifVersion; bump version once for the batch).
 
-Files: `01-ats.md` (ats), `02-startup-remote.md` (startupRemote), `07-research.md` (research), `10-evals.md` (evals), `11-usage.md` (usage), `12-voice.md` (voice), `13-reminder.md` (reminder). `03-email.md` (email) only if Gmail is connected. `08-drafting.md` (drafting) now if `drafting.output.mode` is `artifact-assets`; if it is `drive`, Drive must be connected first. Prepare application (Phase 5) works with either mode: it fetches the drafted files from Drive or from the tracker's assets.
+Files: `01-ats.md` (ats), `02-startup-remote.md` (startupRemote), `07-research.md` (research), `10-evals.md` (evals), `11-usage.md` (usage), `12-voice.md` (voice), `13-reminder.md` (reminder), and `18-interview-prep.md` (prep) if they wanted it in topic 8 (then set `prep.enabled` true in the same config update). `03-email.md` (email) only if Gmail is connected. `08-drafting.md` (drafting) now if `drafting.output.mode` is `artifact-assets`; if it is `drive`, Drive must be connected first. Prepare application (Phase 5) works with either mode: it fetches the drafted files from Drive or from the tracker's assets.
 
 Show the task list with ids and next run times.
 
@@ -96,6 +97,7 @@ Create from the kit files with `{{COMMON}}` and `{{TRACKER_URL}}` filled: `04-we
 2. Add a job by link on the page (ask them to paste one); confirm research starts and the Research panel fills.
 3. If drafting is set up: queue one draft; confirm the files land where config says and the card shows the links.
 4. If the computer tasks exist: Pull now on Wellfound or LinkedIn; confirm a run log with result ok. If Prepare application exists: on the first Drafted lead with a Greenhouse, Lever or Ashby posting, run it with them watching; confirm the panel shows Ready to submit and Submit was never pressed.
-5. Check that every `tasks.<key>` in config matches a real task; no task prompt contains their name, a Drive id or a task id; Voice & facts has text in every slot; the Scorecard shows the tasks' models.
+5. If Prepare interview exists: on an Applied lead, press Prepare interview with a line of context; confirm the file lands in the company folder and the card links it.
+6. Check that every `tasks.<key>` in config matches a real task; no task prompt contains their name, a Drive id or a task id; Voice & facts has text in every slot; the Scorecard shows the tasks' models.
 
 List anything that did not pass, with the fix. Then hand over with the "Day to day" section of `SETUP.md`, read out in their own words.

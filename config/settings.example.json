@@ -1,7 +1,7 @@
 {
   "about": "EXAMPLE ONLY. A filled settings file for a fictional candidate, John Smith, three weeks into using the hub. It shows what each field looks like when set. Do not copy values from it into your own settings; your own come from the setup interview.",
   "kit": {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "installedAt": "2026-11-18",
     "mustSet": [
       "owner.name",
@@ -81,6 +81,25 @@
     "allowedHosts": [],
     "uploads": "Resume: the lead's draftResumeUrl (the drafted file: fetched through the Drive connector when drafting.output.mode is drive, or read from the tracker's assets when it is artifact-assets) attached with Chrome's file upload. Cover letter: draftLetterUrl to a file field; draftOriginal.letter text into a cover-letter text box. Never any other file.",
     "rules": "Fill only fields covered by config.applicant or by plain facts in the fact base; never invent. Free-text screening answers are drafted into lead.application.questions, not typed. EEO per applicant.eeo (default leave blank). Attestations, consents and e-signatures are listed, never ticked. Next/Continue may be pressed; Submit never. Leave the tab open; 25-minute cap per lead."
+  },
+  "prep": {
+    "about": "Prepare interview: on an Applied lead the owner presses Prepare interview, optionally pasting context the agent can't see (an email from the hiring manager, who they are meeting, areas of focus). A cloud task reads the lead's research, description, drafts and that context, researches the company and its products with links, and writes one Word file into the company's folder (Drive, or the tracker's assets). Nothing is sent and no job site is touched.",
+    "enabled": true,
+    "sections": [
+      "The company in one page",
+      "Products, with a question on each",
+      "The role, from the posting",
+      "Your stories, matched to the role",
+      "Likely questions, with outlines",
+      "Questions to ask",
+      "What you already told them",
+      "Logistics and pay",
+      "Sources"
+    ],
+    "stories": "6 to 9",
+    "research": "Leadership (CEO, product and engineering leads), funding and stage, headcount, the last 12 months of news, the products and who buys them, two or three customer or case-study pages, Glassdoor themes; every figure dated and linked.",
+    "fileName": "Interview_Prep_<Company>_<Role>.docx",
+    "rules": "Every claim about the owner traces to the fact base or the sent drafts; never invent. Keep what the sent letter and resume said consistent with the stories. Pay answers follow applicant.salaryRule. Mark anything unverified. One file; a second run makes a new numbered file, never overwrites. Two applied roles at one company go in one file with a where-the-postings-differ section."
   },
   "candidateProfile": "Senior PM: Volta Grid Systems (battery storage controls, utility customers, field firmware releases), Parcelwise (logistics SaaS, routing and driver app, enterprise accounts), Northwind Robotics (warehouse AMR fleet, 0→1 launch).",
   "targets": {
@@ -173,6 +192,7 @@
   ],
   "notifications": {
     "application": "always: ready to submit, or what blocked it",
+    "prep": "when the prep file is ready, or what blocked it",
     "atsSearch": "only when there's a new Tier 1 lead or something broke",
     "chromeCheck": "only if a Tier 1 lead closed, a Tier 1 deadline is within 7 days, a Tier 1 lead was posted in the last 3 days, or Chrome/permissions blocked the check",
     "drafting": "when drafts are ready or something blocked them; quiet if nothing was queued",
@@ -536,6 +556,7 @@
     "research": "demo-research",
     "drafting": "demo-drafting",
     "application": "demo-application",
+    "prep": "demo-prep",
     "outreach": "demo-outreach",
     "evals": "demo-evals",
     "usage": "demo-usage",
@@ -544,9 +565,16 @@
     "runner": "demo-runner",
     "runnerPrevious": null
   },
-  "version": 4,
-  "updatedAt": "2026-11-20T18:05:00.000Z",
+  "version": 5,
+  "updatedAt": "2026-12-13T19:20:00.000Z",
   "changelog": [
+    {
+      "version": 5,
+      "at": "2026-12-13T19:20:00.000Z",
+      "changes": [
+        "Prepare interview turned on; cloud task created, id in config.tasks.prep"
+      ]
+    },
     {
       "version": 4,
       "at": "2026-11-20T18:05:00.000Z",

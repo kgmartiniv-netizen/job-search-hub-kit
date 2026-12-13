@@ -1,7 +1,7 @@
 {
   "about": "Single source of truth for the Job Search Hub agents. Every scheduled task reads this doc first and applies it. Change preferences here (the page's Search setup edits every field), not in task prompts. Procedures (selectors, ATS APIs, write mechanics) stay in the prompts.",
   "kit": {
-    "version": "0.2.0",
+    "version": "0.3.0",
     "installedAt": "{{TODAY}}",
     "mustSet": ["owner.name", "owner.shortName", "owner.timezone", "owner.payZonePreference", "outreach.school", "outreach.formerEmployers", "tracker.url", "drafting.voiceSkills", "applicant.fullName", "applicant.email", "applicant.phone", "applicant.workAuthorization", "applicant.salaryRule"]
   },
@@ -38,6 +38,15 @@
     "allowedHosts": [],
     "uploads": "Resume: the lead's draftResumeUrl (the drafted file: fetched through the Drive connector when drafting.output.mode is drive, or read from the tracker's assets when it is artifact-assets) attached with Chrome's file upload. Cover letter: draftLetterUrl to a file field; draftOriginal.letter text into a cover-letter text box. Never any other file.",
     "rules": "Fill only fields covered by config.applicant or by plain facts in the fact base; never invent. Free-text screening answers are drafted into lead.application.questions, not typed. EEO per applicant.eeo (default leave blank). Attestations, consents and e-signatures are listed, never ticked. Next/Continue may be pressed; Submit never. Leave the tab open; 25-minute cap per lead."
+  },
+  "prep": {
+    "about": "Prepare interview: on an Applied lead the owner presses Prepare interview, optionally pasting context the agent can't see (an email from the hiring manager, who they are meeting, areas of focus). A cloud task reads the lead's research, description, drafts and that context, researches the company and its products with links, and writes one Word file into the company's folder (Drive, or the tracker's assets). Nothing is sent and no job site is touched.",
+    "enabled": false,
+    "sections": ["The company in one page", "Products, with a question on each", "The role, from the posting", "Your stories, matched to the role", "Likely questions, with outlines", "Questions to ask", "What you already told them", "Logistics and pay", "Sources"],
+    "stories": "6 to 9",
+    "research": "Leadership (CEO, product and engineering leads), funding and stage, headcount, the last 12 months of news, the products and who buys them, two or three customer or case-study pages, Glassdoor themes; every figure dated and linked.",
+    "fileName": "Interview_Prep_<Company>_<Role>.docx",
+    "rules": "Every claim about the owner traces to the fact base or the sent drafts; never invent. Keep what the sent letter and resume said consistent with the stories. Pay answers follow applicant.salaryRule. Mark anything unverified. One file; a second run makes a new numbered file, never overwrites. Two applied roles at one company go in one file with a where-the-postings-differ section."
   },
   "candidateProfile": "{{ONE_PARAGRAPH: level, past employers with what each was about, the domains and the kinds of work you have shipped. The agents grade fit and write the one-line summary on each card from this.}}",
   "targets": {
@@ -81,6 +90,7 @@
   ],
   "notifications": {
     "application": "always: ready to submit, or what blocked it",
+    "prep": "when the prep file is ready, or what blocked it",
     "atsSearch": "only when there's a new Tier 1 lead or something broke",
     "chromeCheck": "only if a Tier 1 lead closed, a Tier 1 deadline is within 7 days, a Tier 1 lead was posted in the last 3 days, or Chrome/permissions blocked the check",
     "drafting": "when drafts are ready or something blocked them; quiet if nothing was queued",
@@ -170,7 +180,7 @@
   },
   "tasks": {
     "about": "Scheduled-task ids the page starts. null = not set up for this install; the page then says the work is queued for the next sweep. runner is the computer-bound on-demand runner that starts Chrome tasks for the page's buttons. runnerPrevious stays null unless the runner is ever replaced; it then keeps the old id.",
-    "ats": null, "startupRemote": null, "email": null, "wellfound": null, "linkedin": null, "builtin": null, "chromeCheck": null, "openCheck": null, "research": null, "drafting": null, "application": null, "outreach": null, "evals": null, "usage": null, "voice": null, "reminder": null, "runner": null, "runnerPrevious": null
+    "ats": null, "startupRemote": null, "email": null, "wellfound": null, "linkedin": null, "builtin": null, "chromeCheck": null, "openCheck": null, "research": null, "drafting": null, "application": null, "prep": null, "outreach": null, "evals": null, "usage": null, "voice": null, "reminder": null, "runner": null, "runnerPrevious": null
   },
   "version": 1,
   "updatedAt": "{{NOW_ISO}}",

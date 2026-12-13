@@ -17,7 +17,7 @@ CONFIG USED: candidateProfile, targets, tiering, payRules, sources.wellfound (en
 SOURCE SWITCH: if config.sources.wellfound.enabled is false, do not open Chrome or Wellfound and change no leads: run log with result "disabled", status "disabled", stoppedBecause "Turned off in Search setup", newLeads 0; stop quietly.
 List "leads" (limit 1000, page with cursor). Wellfound leads have doc id "wf-<numeric job id>" and url "https://wellfound.com/jobs/<id>-<slug>".
 
-BROWSER. Load in ONE call: ToolSearch "select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__browser_batch". If a chrome-browser skill is listed, load it first. tabs_context_mcp (createIfEmpty true), work in a new tab, close it at the end.
+BROWSER. Load in ONE call: ToolSearch "select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__tabs_close_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__browser_batch". If a chrome-browser skill is listed, load it first. tabs_context_mcp (createIfEmpty true), work in a new tab; at the end close every tab you opened and the group with it (common rule: Browser tabs).
 If the extension isn't connected or Chrome isn't running: stop, write no leads, run log (result "stopped", stoppedBecause "Chrome wasn't available"), report it.
 Navigate to config.sources.wellfound.listUrl. If it shows a sign-in page, stop, run log (result "stopped", stoppedBecause "Wellfound is signed out in Chrome"), report it. Do not sign in.
 

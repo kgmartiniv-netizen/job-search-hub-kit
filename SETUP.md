@@ -23,7 +23,8 @@ You're setting up my Job Search Hub from the kit in this project. Read README.md
 5. Applications (only if I'll run the computer tasks): explain Prepare application in three sentences and ask whether I want it. If yes, ask for the exact values to type into forms (name as on my resume, email, phone, city, state, postal code, country, work authorization answer, whether I need sponsorship, notice period, relocation and remote-preference answers, how I heard about roles, pronouns only if I want them filled), how salary questions should be answered (one rule), and how EEO questions should be handled (leave blank by default).
 6. Outreach: my school as LinkedIn shows it; former employers as LinkedIn shows them; whether I have LinkedIn Premium; whether the web people-search is on; and, if I'll run the computer tasks and have read docs/sources-and-terms.md, whether the outreach task may run LinkedIn's own people search (record approvedBy the same way).
 7. Drafts: Drive or on-tracker files; the folder if Drive; how I want files named.
-8. Notifications: read me the template's defaults and take changes.
+8. Interview prep: explain Prepare interview in two sentences (one button on an Applied lead writes an interview prep file into the company folder; it runs in the cloud) and ask whether I want it.
+9. Notifications: read me the template's defaults and take changes.
 
 Keep my method defaults unless I say otherwise. When we're done, write the finished settings to config/settings.json (valid JSON, same shape as the template; the only placeholder left is tracker.url) and show me the fields you filled so I can correct them. Don't create anything else yet.
 ```
@@ -59,7 +60,7 @@ Check: Voice & facts shows all seven documents filled.
 ```
 Create my cloud scheduled tasks from the kit. For each file below, build the prompt: take the file's body (after the front matter), replace {{COMMON}} with the full text of tasks/_common.md and {{TRACKER_URL}} with tracker.url from config/settings. Create the task with the schedule from config/settings (my time zone; for usage and reminder, the default in tasks/00-task-index.md) and the model from the front matter, with push notifications on. After creating each one, write its id into config/settings tasks.<key> (op update with ifVersion, bump version, one changelog entry for the batch).
 
-Files: 01-ats.md (key ats), 02-startup-remote.md (startupRemote), 07-research.md (research), 10-evals.md (evals), 11-usage.md (usage), 12-voice.md (voice), 13-reminder.md (reminder). Add 03-email.md (email) only if Gmail is connected; set sources.email.enabled accordingly. Add 08-drafting.md (drafting) now if drafting.output.mode is artifact-assets; if it is drive, Drive must be connected.
+Files: 01-ats.md (key ats), 02-startup-remote.md (startupRemote), 07-research.md (research), 10-evals.md (evals), 11-usage.md (usage), 12-voice.md (voice), 13-reminder.md (reminder). Add 18-interview-prep.md (prep) if I said yes to interview prep, and set prep.enabled true. Add 03-email.md (email) only if Gmail is connected; set sources.email.enabled accordingly. Add 08-drafting.md (drafting) now if drafting.output.mode is artifact-assets; if it is drive, Drive must be connected.
 
 Then show me the task list with ids and next run times, and remind me that every run reads config/settings first, so changes go in Search setup, never in the prompts.
 ```
@@ -90,6 +91,6 @@ List anything that didn't pass with the fix.
 
 ## Day to day
 - New leads land as New. Set a tier of your own by clicking the badge; mark Interested, Applied or Passed; say why you passed when asked. These are the ground truth the Monday eval grades the agents against.
-- Interested starts research. Start drafts when you want files. Find people, tick who to contact, Draft messages, then copy and send each one yourself. On a Drafted lead, Prepare application fills the company's form while you watch; you tick the attestations and submit.
+- Interested starts research. Start drafts when you want files. Find people, tick who to contact, Draft messages, then copy and send each one yourself. On a Drafted lead, Prepare application fills the company's form while you watch; you tick the attestations and submit. On an Applied lead, Prepare interview writes a prep file into the company folder; paste what you know about the interview first.
 - Monday: the eval scorecard, the usage sweep and the voice review (approve or reject its proposals on the Scorecard).
 - Change anything in Menu → Search setup. Every save bumps the settings version and keeps a changelog; the next runs use it. Turn any agent off there; the rest keep working.

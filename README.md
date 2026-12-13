@@ -19,7 +19,7 @@ config/settings.template.json   every setting, with {{placeholders}} for the fie
 config/settings.example.json    a filled example for a fictional candidate
 tasks/00-task-index.md     every scheduled task: surface, schedule, model, what it writes
 tasks/_common.md           the rules every task shares (pasted in for {{COMMON}})
-tasks/NN-*.md              17 task prompts, one per file (01 to 17)
+tasks/NN-*.md              18 task prompts, one per file (01 to 18)
 skills/writing-style/SKILL.md      template for how you write, with a worksheet
 skills/job-search-voice/SKILL.md   template for cover-letter and resume rules
 factbase/key-stories.template.md   the shape of the fact base every claim must trace to
@@ -36,7 +36,8 @@ docs/evals.md              what "good" means and how it is measured
 - **Your voice and facts live in the database.** Upload or paste your writing-style rules, cover-letter rules, key stories, resume text, format spec, word ledger and style fingerprint on the Voice & facts section. Agents read those first; Claude skills and Drive copies are fallbacks.
 - **Two surfaces.** Cloud tasks need nothing but your Claude account. Computer tasks run in your own Chrome through the Claude desktop app, for sites that need your sign-in or render with JavaScript. The page starts computer tasks by scheduling them (a button-fired task would run in the cloud), through a small "runner" task.
 - **Prepare application.** On a lead that already has drafts, one button opens the company's application form in your Chrome with you at the keyboard. The agent fills the fields your profile covers, attaches your drafted resume and letter, and puts draft answers to the screening questions in the tracker for you to paste. It stops before anything that needs a person: sign-in, CAPTCHA, attestations, EEO questions, Submit.
-- **Human gates.** You set Interested/Applied/Passed and your own tier; research runs on Interested; drafts, outreach and application prep wait for your click; you send every message and submit every application.
+- **Prepare interview.** On a lead you have applied to, one button writes an interview prep file into the company's folder: the company and its products with links, the role as posted, your own stories matched to it, likely questions with outlines, questions to ask, and what you already told them in the letter and resume. Paste what you know first (an email from the hiring manager, who you are meeting, areas of focus) and it shapes the questions. Runs in the cloud; nothing is sent.
+- **Human gates.** You set Interested/Applied/Passed and your own tier; research runs on Interested; drafts, outreach, application prep and interview prep wait for your click; you send every message and submit every application.
 - **Evals.** Your choices are the ground truth. Monday's eval measures how often a good role was tiered 3–4, how often a Tier 1 was passed on, agreement with your own tiers, and whether "open" was right, and proposes rule changes you approve or reject.
 
 ## Site terms
