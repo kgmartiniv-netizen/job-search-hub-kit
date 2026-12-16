@@ -7,7 +7,7 @@ model: Haiku
 writes: nothing (push only)
 started by: its schedule
 ---
-Weekly reminder for the owner to run the LinkedIn and Built In saved-jobs imports. Both stay on-demand only (never automated), so this task does not touch either site; it only reminds.
+Weekly reminder for the owner to run the LinkedIn and Built In saved-jobs imports. This task does not touch either site; it only reminds.
 
 {{COMMON}}
 

@@ -70,9 +70,20 @@ If the owner prefers a plain header (centered name 15pt bold, one 9pt contact li
 
 ## Build and verify
 1. `node build.js` with the `docx` npm package and the spec above.
-2. Convert to PDF (LibreOffice headless) and confirm `Pages: 1`.
+2. Convert to PDF (LibreOffice headless) and confirm `Pages: 1`. Keep the PDF: it is delivered next to the .docx (see Output files below).
 3. **Headroom check:** `pdftotext -bbox <file>.pdf out.html`, take the largest `yMax`; it must be ≤ 730pt, because Word lays out slightly larger than LibreOffice and a 751pt build has opened as two pages. Cut by relevance until it fits; never shrink the header or the type.
 4. Confirm each role header is one line.
 
-## File names
-`config.drafting.output.resumeName` and `letterName`, numbered `_DRAFT1`, `_DRAFT2`, … per `config.drafting.output.redraftSuffix`. The owner's finals drop DRAFT.
+## Cover letter: same band, one page
+The letter uses this layout so every letter matches the resume and the other letters.
+- Page setup, fonts, colors and the band header exactly as the resume, built with the same code. Never a different header on the letter, never a plain name line.
+- After the band, in this order, all in the body font, color `000000`, left-aligned, no indents:
+  1. Date: `Month D, YYYY` (the drafting date), 11pt (size 22), spacing before 320 / after 200.
+  2. Greeting: `Dear <Company> Hiring Team,` or `Dear <First name> <Last name>,` when the posting names the hiring manager, 11pt, spacing after 200.
+  3. Body paragraphs per the job-search-voice rules: 11pt, line 264 auto (1.1), spacing after 200, no first-line indent, no blank paragraphs between them.
+  4. Sign-off: `Sincerely,` 11pt, spacing after 480. Then the owner's name, 11pt, spacing after 0. No bold, no title line, no repeated contact details (they are in the band).
+- No section headings, tables, bullets or bold runs in the body.
+- Checks: `Pages: 1` and last text line yMax ≤ 730pt, like the resume; if the letter runs over, cut words from the body (the voice rules cap it at 550), never the type, the spacing or the band. `pdftotext` shows the date, the greeting with the right company and the name at the end. Letter and resume of the same lead carry the same band.
+
+## Output files and names
+Every resume and letter is delivered in every format in `config.drafting.output.formats` (default `docx` and `pdf`): the `.docx` that was built and the PDF converted from it after the checks above (LibreOffice headless; Calibri renders through the metric-compatible Carlito, so page breaks match). Same base name from `config.drafting.output.resumeName` / `letterName`, `.pdf` extension for the PDF. The PDF is the one Prepare application uploads. No DRAFT marker: the first build of a lead has no suffix; later builds for the same lead get `_v2`, `_v3`, … on every format per `config.drafting.output.redraftSuffix`, resume and letter numbered separately, never overwriting. The owner's own finals keep the clean name.

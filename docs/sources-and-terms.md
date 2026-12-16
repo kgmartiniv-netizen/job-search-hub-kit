@@ -15,7 +15,7 @@ You are responsible for how the agents use your accounts. Read each site's curre
 | Hacker News "Who is hiring?" | The official public search API | Once a month, the current thread's top-level comments | `sources.hn` |
 | Job-alert emails | Your Gmail, read-only | Job emails from the last 7 days. Nothing is sent, labelled, archived, marked read or unsubscribed, and links in emails are never opened. | `sources.email` |
 | Wellfound | Your own starred-jobs list, in your Chrome, signed in as you | That one list | `sources.wellfound` |
-| LinkedIn | Your own saved-jobs list, in your Chrome | Only when you press Pull now. The agent clicks nothing but the list's Next button, waits at least 3 seconds a page, opens no job pages, and stops on any sign-in, checkpoint or unusual-activity warning. | `sources.linkedin` |
+| LinkedIn | Your own saved-jobs list, in your Chrome | Starts when you press Pull now. The agent clicks nothing but the list's Next button, waits at least 3 seconds a page, opens no job pages, and stops on any sign-in, checkpoint or unusual-activity warning. | `sources.linkedin` |
 | Built In | Your own saved-jobs list, in your Chrome | Same rules as LinkedIn. Never on a schedule. No browsing or searching Built In. | `sources.builtin` |
 | A link you paste | Add a job by link on the tracker | One posting | `sources.manual` |
 

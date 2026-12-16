@@ -5,7 +5,7 @@
             │ ATS search (cloud, search engine over Ashby/Greenhouse/Lever/Workday…)│
             │ Startup + remote (Himalayas, Remotive APIs · YC via search · HN monthly)│
             │ Job emails (Gmail, read-only)   Wellfound saved list (your Chrome)      │
-            │ LinkedIn + Built In saved lists (your Chrome, on demand only)          │
+            │ LinkedIn + Built In saved lists (your Chrome)                          │
             │ Add a job by link (you)                                                │
             └──────────────────────────────┬────────────────────────────────────────┘
                                            ▼  leads (tiered 1–4, unverified)
@@ -58,7 +58,7 @@ One prompt per file in `tasks/`; `tasks/00-task-index.md` has each one's surface
 | Feedback | weekly evals (`evals`), usage sweep (`usage`), voice learning (`voice`), Monday reminder (`reminder`) |
 | Plumbing | the on-demand runner (`runner`) |
 
-Fourteen run on a schedule (Prepare interview's schedule is only a sweep for requests that didn't start; the button starts it directly). Four have no schedule and start only from a button on the page: the LinkedIn and Built In imports, the runner, and Prepare application.
+Fourteen run on a schedule (Prepare interview's schedule is only a sweep for requests that didn't start; the button starts it directly). The other four start from a button on the page: the LinkedIn and Built In imports, the runner, and Prepare application.
 
 ## Collections
 

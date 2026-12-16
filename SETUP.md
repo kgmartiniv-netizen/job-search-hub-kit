@@ -5,7 +5,7 @@ This is the fallback to `START.md`. `START.md` gives you one prompt and the assi
 What you need:
 - A Claude plan with Projects, scheduled tasks and artifacts (the tracker page is an artifact with a database).
 - Optional: the Claude desktop app with Claude in Chrome, for the tasks that read sites in your own browser (Wellfound, LinkedIn and Built In saved lists, the open/closed checks, the full posting for drafts, finding people, preparing application forms).
-- Optional: Gmail connected (job-alert emails as a source) and Google Drive connected (drafts saved as Word files; otherwise drafts are saved as files on the tracker).
+- Optional: Gmail connected (job-alert emails as a source) and Google Drive connected (drafts saved as Word files and PDFs; otherwise drafts are saved as files on the tracker).
 
 Time: 30–40 minutes for the cloud install, another 20 for the computer tasks.
 

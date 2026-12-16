@@ -1,7 +1,7 @@
 {
   "about": "EXAMPLE ONLY. A filled settings file for a fictional candidate, John Smith, three weeks into using the hub. It shows what each field looks like when set. Do not copy values from it into your own settings; your own come from the setup interview.",
   "kit": {
-    "version": "0.3.0",
+    "version": "0.4.0",
     "installedAt": "2026-11-18",
     "mustSet": [
       "owner.name",
@@ -79,7 +79,8 @@
       "final review page"
     ],
     "allowedHosts": [],
-    "uploads": "Resume: the lead's draftResumeUrl (the drafted file: fetched through the Drive connector when drafting.output.mode is drive, or read from the tracker's assets when it is artifact-assets) attached with Chrome's file upload. Cover letter: draftLetterUrl to a file field; draftOriginal.letter text into a cover-letter text box. Never any other file.",
+    "uploadFormat": "pdf",
+    "uploads": "Resume: the lead's draftResumePdfUrl (the PDF the drafting task saved: fetched through the Drive connector when drafting.output.mode is drive, or read from the tracker's assets when it is artifact-assets) attached with Chrome's file upload; the .docx (draftResumeUrl) when a form rejects PDF. Cover letter to a file field: the newest PDF in the company folder with the letter's base name (the owner may have saved an edited one), else draftLetterPdfUrl, else draftLetterUrl; draftOriginal.letter text into a cover-letter text box. Never any other file.",
     "rules": "Fill only fields covered by config.applicant or by plain facts in the fact base; never invent. Free-text screening answers are drafted into lead.application.questions, not typed. EEO per applicant.eeo (default leave blank). Attestations, consents and e-signatures are listed, never ticked. Next/Continue may be pressed; Submit never. Leave the tab open; 25-minute cap per lead."
   },
   "prep": {
@@ -281,7 +282,7 @@
     },
     "linkedin": {
       "enabled": true,
-      "mode": "on-demand only (the owner starts it); weekly reminder Mondays",
+      "mode": "the owner starts it with Pull now; weekly reminder Mondays",
       "maxPages": 35,
       "postedWithinDays": 30,
       "stopAfterPagesWithoutNew": 3,
@@ -387,10 +388,15 @@
       "driveParentFolderId": "EXAMPLE_DRIVE_FOLDER_ID",
       "driveParentFolderName": "Job Search › Drafts",
       "companySubfolder": true,
-      "resumeName": "John_Smith_Resume_<Company>_<Role>_DRAFT1.docx",
-      "letterName": "John_Smith_CoverLetter_<Company>_<Role>_DRAFT1.docx",
+      "resumeName": "John_Smith_Resume_<Company>_<Role>.docx",
+      "letterName": "John_Smith_CoverLetter_<Company>_<Role>.docx",
       "briefName": "Draft_Brief_<Company>_<Role>.md",
-      "redraftSuffix": "Number every draft: _DRAFT1, _DRAFT2, _DRAFT3, ... Each new version (redraft, fixes, rebuild) gets the next number; check the company folder for existing numbers first; resume and letter numbered separately; never overwrite. Finals drop DRAFT."
+      "formats": [
+        "docx",
+        "pdf"
+      ],
+      "formatsRule": "Every resume and letter is delivered in every listed format: the .docx that was built and the PDF converted from it after the page checks, same base name. The PDF is the one to upload.",
+      "redraftSuffix": "No DRAFT marker. The first build of a lead has no suffix. Each later build for the same lead (redraft, fixes, rebuild) gets _v2, _v3, ... on every format; check the company folder for existing numbers first; resume and letter numbered separately; never overwrite. The owner's own finals keep the clean name."
     }
   },
   "outreach": {
@@ -565,9 +571,16 @@
     "runner": "demo-runner",
     "runnerPrevious": null
   },
-  "version": 5,
-  "updatedAt": "2026-12-13T19:20:00.000Z",
+  "version": 6,
+  "updatedAt": "2026-12-15T22:40:00.000Z",
   "changelog": [
+    {
+      "version": 6,
+      "at": "2026-12-15T22:40:00.000Z",
+      "changes": [
+        "Drafts saved as .docx plus PDF with no DRAFT marker (drafting.output.formats, redraftSuffix); the cover letter carries the same band header as the resume; Prepare application uploads the PDF (application.uploadFormat)"
+      ]
+    },
     {
       "version": 5,
       "at": "2026-12-13T19:20:00.000Z",
